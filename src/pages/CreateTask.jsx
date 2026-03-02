@@ -11,9 +11,16 @@ function CreateTask() {
     if (!title.trim()) return
 
     const existing = JSON.parse(localStorage.getItem('tasks')) || []
+
+    const newTask = {
+      id: Date.now(),
+      title,
+      completed: false,
+    }
+
     localStorage.setItem(
       'tasks',
-      JSON.stringify([...existing, { title }])
+      JSON.stringify([...existing, newTask])
     )
 
     navigate('/tasks')
